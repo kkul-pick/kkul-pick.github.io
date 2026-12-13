@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>🍯 꿀픽 (kkul-pick) — 직접 써보고 고른 살림·생활 꿀템 모음</title>
+<meta name="description" content="직접 써보고 고른 살림·생활 꿀템 모음. 주방·살림, 가전·테크, 뷰티·생활 카테고리별 추천템을 한 페이지에서.">
+<meta name="theme-color" content="#FFF8EC">
+<meta name="color-scheme" content="light">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="꿀픽 (kkul-pick)">
+<meta property="og:title" content="🍯 꿀픽 (kkul-pick)">
+<meta property="og:description" content="직접 써보고 고른 살림·생활 꿀템 모음">
+<meta property="og:url" content="https://kkul-pick.github.io/">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://kkul-pick.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8D%AF%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8D%AF%3C/text%3E%3C/svg%3E">
+
+<!--
+  ┌──────────────────────────────────────────────────────────────┐
+  │  꿀픽 (kkul-pick)  ·  상품 추가하는 방법                       │
+  │                                                              │
+  │  1) 아래 ITEMS 배열에 항목을 하나 더 넣으면 카드가 자동으로     │
+  │     생깁니다. (no 는 화면에 보이는 번호, 순서대로)             │
+  │  2) link 에 쿠팡 파트너스 단축 링크를 붙여 넣으면               │
+  │     버튼이 새 탭으로 바로 열립니다.                             │
+  │  3) link 를 비워두면 "링크 연결 예정" 안내가 뜹니다.            │
+  │                                                              │
+  │  ⚠ 공정거래위원회 문구(푸터)는 지우지 마세요.                   │
+  │  ⚠ 본명·이메일·전화번호 같은 개인정보는 넣지 않습니다.          │
+  └──────────────────────────────────────────────────────────────┘
+-->
+
+<style>
+  /* ── 토큰 ─────────────────────────────────────────────── */
+  :root{
+    --cream:#FFF8EC;
+    --cream-deep:#FDEFD9;
+    --paper:#FFFDF8;
+    --ink:#2F2213;
+    --ink-soft:#6D5A46;
+    --ink-mute:#9A8771;
+    --honey:#F0A93B;
+    --honey-deep:#D07C0C;
+    --honey-soft:#FFE8BF;
+    --line:#EBDCC3;
+    --cocoa:#31210F;
+
+    --radius-card:20px;
+    --shadow-card:0 1px 2px rgba(74,50,20,.05), 0 10px 24px -18px rgba(74,50,20,.45);
+    --shadow-lift:0 2px 4px rgba(74,50,20,.06), 0 22px 44px -24px rgba(74,50,20,.5);
+
+    --font:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Segoe UI",Roboto,"Helvetica Neue",sans-serif;
+  }
+
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    font-family:var(--font);
+    background:var(--cream);
+    color:var(--ink);
+    line-height:1.5;
+    letter-spacing:-0.01em;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  img,svg{display:block;max-width:100%}
+  button{font:inherit;color:inherit}
+  a{color:inherit}
+  .sr-only{
+    position:absolute;width:1px;height:1px;padding:0;margin:-1px;
+    overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;
+  }
+  .wrap{width:100%;max-width:1100px;margin:0 auto;padding:0 18px}
+
+  /* ── 헤더 ─────────────────────────────────────────────── */
+  .site-head{
+    position:relative;
+    padding:16px 0 10px;
+  }
+  .site-head .wrap{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+  }
+  .brand{
+    display:inline-flex;align-items:center;gap:8px;
+    text-decoration:none;font-weight:800;letter-spacing:-0.03em;
+  }
+  .brand__mark{
+    font-size:22px;line-height:1;
+    filter:drop-shadow(0 2px 3px rgba(208,124,12,.28));
+  }
+  .brand__name{font-size:19px}
+  .brand__handle{
+    font-size:11px;font-weight:600;color:var(--ink-mute);
+    letter-spacing:.02em;
+    padding-top:4px;
+  }
+  .badge-ad{
+    font-size:11px;font-weight:700;color:#8A6116;
+    background:#FFF1D6;border:1px solid #F2DDB4;
+    padding:5px 10px;border-radius:999px;white-space:nowrap;
+  }
+
+  /* ── 히어로 ───────────────────────────────────────────── */
+  .hero{
+    position:relative;
+    padding:18px 0 22px;
+  }
+  main{
+    background:
+      radial-gradient(420px 380px at 100% 0%, rgba(240,169,59,.26), rgba(240,169,59,0) 72%);
+  }
+  .hero__inner{position:relative;z-index:1}
+  .hero__deco{
+    display:none;
+    position:absolute;
+    right:2%;bottom:-14px;
+    width:250px;height:212px;
+    color:#D07C0C;
+    opacity:.16;
+    pointer-events:none;
+  }
+  @media (min-width:900px){
+    .hero__deco{display:block}
+  }
+  .hero__eyebrow{
+    margin:0 0 10px;
+    font-size:12px;font-weight:700;letter-spacing:.14em;
+    color:var(--honey-deep);text-transform:uppercase;
+  }
+  .hero__title{
+    margin:0;
+    font-size:clamp(30px,8.4vw,44px);
+    line-height:1.16;
+    font-weight:900;
+    letter-spacing:-0.045em;
+  }
+  .hero__title .emoji{
+    display:inline-block;
+    margin-right:2px;
+    filter:drop-shadow(0 4px 6px rgba(208,124,12,.3));
+  }
+  .hero__title .handle{
+    display:inline-block;
+    font-size:.42em;
+    font-weight:700;
+    letter-spacing:0;
+    color:var(--ink-mute);
+    transform:translateY(-.35em);
+    margin-left:2px;
+  }
+  .hero__sub{
+    margin:12px 0 0;
+    font-size:15.5px;
+    color:var(--ink-soft);
+    font-weight:600;
+  }
+  .hero__lead{
+    margin:8px 0 0;
+    font-size:13.5px;
+    color:var(--ink-mute);
+    line-height:1.6;
+  }
+  .criteria{
+    display:flex;flex-wrap:wrap;align-items:center;
+    gap:6px 0;
+    margin:16px 0 0;padding:0;list-style:none;
+  }
+  .criteria li{
+    display:inline-flex;align-items:center;
+    font-size:12.5px;font-weight:700;color:#7A6244;
+  }
+  .criteria li + li::before{
+    content:"";
+    width:3px;height:3px;border-radius:50%;
+    background:#DCC39A;
+    margin:0 10px;
+  }
+  .criteria b{
+    color:var(--honey-deep);
+    font-weight:800;
+    margin-right:5px;
+    font-variant-numeric:tabular-nums;
+  }
+
+  /* ── 검색 + 칩 ────────────────────────────────────────── */
+  .filters{
+    position:sticky;top:0;z-index:20;
+    padding:10px 0 12px;
+    background:transparent;
+    border-bottom:1px solid transparent;
+    transition:background .2s ease, border-color .2s ease, box-shadow .2s ease;
+  }
+  .filters.is-stuck{
+    background:rgba(255,248,236,.9);
+    -webkit-backdrop-filter:saturate(160%) blur(12px);
+    backdrop-filter:saturate(160%) blur(12px);
+    border-bottom-color:var(--line);
+    box-shadow:0 10px 20px -20px rgba(74,50,20,.5);
+  }
+  .search{
+    position:relative;
+    display:flex;align-items:center;
+  }
+  .search__icon{
+    position:absolute;left:15px;width:17px;height:17px;
+    color:var(--ink-mute);pointer-events:none;
+  }
+  .search input{
+    width:100%;
+    height:48px;
+    padding:0 44px 0 42px;
+    font-size:16px; /* iOS에서 포커스 시 확대 방지 */
+    font-family:inherit;
+    color:var(--ink);
+    background:var(--paper);
+    border:1.5px solid var(--line);
+    border-radius:14px;
+    box-shadow:0 1px 2px rgba(74,50,20,.04);
+    transition:border-color .16s ease, box-shadow .16s ease, background .16s ease;
+    -webkit-appearance:none;appearance:none;
+  }
+  .search input::placeholder{color:#B3A18B;font-weight:500}
+  .search input::-webkit-search-cancel-button{-webkit-appearance:none}
+  .search input:focus{
+    outline:none;
+    background:#FFFDFA;
+    border-color:var(--honey);
+    box-shadow:0 0 0 4px rgba(240,169,59,.18);
+  }
+  .search__clear{
+    position:absolute;right:8px;
+    width:30px;height:30px;border:0;border-radius:50%;
+    display:none;place-items:center;
+    background:#F4E7D2;color:#7A6448;
+    font-size:15px;font-weight:700;cursor:pointer;
+  }
+  .search__clear.is-visible{display:grid}
+  .search__clear:hover{background:#EDDCC2}
+
+  .chips{
+    display:flex;flex-wrap:wrap;gap:6px;
+    margin-top:10px;
+    padding:2px 0 0;
+  }
+  .chip{
+    flex:0 0 auto;
+    display:inline-flex;align-items:center;gap:5px;
+    height:37px;padding:0 10px;
+    font-size:13px;font-weight:700;
+    color:var(--ink-soft);
+    background:var(--paper);
+    border:1.5px solid var(--line);
+    border-radius:999px;
+    cursor:pointer;
+    white-space:nowrap;
+    -webkit-tap-highlight-color:transparent;
+    transition:background .16s ease,color .16s ease,border-color .16s ease,transform .12s ease;
+  }
+  .chip:hover{border-color:#DFC79E;transform:translateY(-1px)}
+  .chip__n{
+    font-size:10.5px;font-weight:700;
+    color:#A78F70;
+    font-variant-numeric:tabular-nums;
+  }
+  .chip[aria-pressed="true"]{
+    background:var(--cocoa);
+    border-color:var(--cocoa);
+    color:#FFE9C4;
+  }
+  .chip[aria-pressed="true"] .chip__n{color:#C9A96F}
+
+  /* ── 목록 헤더 ────────────────────────────────────────── */
+  .list-head{
+    display:flex;align-items:baseline;justify-content:space-between;
+    gap:12px;
+    padding:20px 0 12px;
+  }
+  .list-head h2{
+    margin:0;
+    font-size:14px;font-weight:800;
+    letter-spacing:-0.01em;
+    color:var(--ink);
+  }
+  .list-head h2 .dot{
+    display:inline-block;width:6px;height:6px;border-radius:50%;
+    background:var(--honey);margin-right:7px;transform:translateY(-2px);
+  }
+  .count{
+    margin:0;
+    font-size:12px;font-weight:600;color:var(--ink-mute);
+    font-variant-numeric:tabular-nums;
+  }
+  .count strong{color:var(--ink-soft);font-weight:800}
+
+  /* ── 카드 그리드 ──────────────────────────────────────── */
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(238px,1fr));
+    gap:16px;
+    padding-bottom:8px;
+  }
+  @media (min-width:1100px){
+    .grid{gap:20px}
+  }
+
+  .card{
+    position:relative;
+    display:flex;flex-direction:column;
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:var(--radius-card);
+    box-shadow:var(--shadow-card);
+    overflow:hidden;
+    transition:transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+    animation:rise .42s cubic-bezier(.2,.7,.3,1) both;
+  }
+  @media (hover:hover){
+    .card:hover{transform:translateY(-3px);box-shadow:var(--shadow-lift);border-color:#E3D0AF}
+  }
+  @keyframes rise{
+    from{opacity:0;transform:translateY(10px)}
+    to{opacity:1;transform:translateY(0)}
+  }
+
+  .card__media{
+    position:relative;
+    height:132px;
+    display:grid;place-items:center;
+    overflow:hidden;
+    border-bottom:1px solid rgba(74,50,20,.06);
+  }
+  .card__media::after{
+    content:"";
+    position:absolute;inset:0;
+    background-image:radial-gradient(rgba(255,255,255,.6) 1px,transparent 1.1px);
+    background-size:14px 14px;
+    opacity:.5;
+    pointer-events:none;
+  }
+  .card__media[data-cat="kitchen"]{background:linear-gradient(135deg,#FFE7BB,#FFD189 62%,#F8BE63)}
+  .card__media[data-cat="tech"]{background:linear-gradient(135deg,#EAF1EA,#D3E2DA 62%,#BAD5C8)}
+  .card__media[data-cat="beauty"]{background:linear-gradient(135deg,#FCE4E1,#F7CBC8 62%,#EFB4B0)}
+  .card__emoji{
+    position:relative;z-index:1;
+    display:grid;place-items:center;
+    width:74px;height:74px;
+    font-size:38px;line-height:1;
+    border-radius:50%;
+    background:rgba(255,252,244,.72);
+    box-shadow:0 6px 16px -6px rgba(90,60,20,.28), inset 0 1px 0 rgba(255,255,255,.9);
+    filter:drop-shadow(0 3px 5px rgba(90,60,20,.12));
+    transform:translateY(2px);
+  }
+  .card__no{
+    position:absolute;top:12px;right:14px;z-index:2;
+    font-size:12px;font-weight:800;letter-spacing:.08em;
+    color:rgba(58,38,14,.42);
+    font-variant-numeric:tabular-nums;
+  }
+  .badge{
+    position:absolute;left:12px;bottom:12px;z-index:2;
+    font-size:11px;font-weight:800;letter-spacing:-0.01em;
+    padding:4px 9px;border-radius:999px;
+    background:rgba(255,253,248,.88);
+    color:#6B4E20;
+    box-shadow:0 1px 3px rgba(74,50,20,.14);
+  }
+
+  .card__body{
+    display:flex;flex-direction:column;gap:8px;
+    padding:14px 15px 16px;
+    flex:1;
+  }
+  .card__name{
+    margin:0;
+    font-size:16px;font-weight:800;line-height:1.36;
+    letter-spacing:-0.025em;
+    word-break:keep-all;overflow-wrap:anywhere;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;
+    overflow:hidden;
+  }
+  .card__reason{
+    margin:0;
+    font-size:13px;line-height:1.55;color:var(--ink-soft);
+    word-break:keep-all;overflow-wrap:anywhere;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;
+    overflow:hidden;
+  }
+  .tags{
+    display:flex;flex-wrap:wrap;gap:5px;
+    margin:2px 0 0;padding:0;list-style:none;
+  }
+  .tags li{
+    font-size:11px;font-weight:600;
+    color:#8A6620;
+    background:#FDF3DF;
+    border:1px solid #F2E1C2;
+    border-radius:999px;
+    padding:3px 8px;
+  }
+  .card__foot{
+    margin-top:auto;
+    padding-top:12px;
+    display:flex;flex-direction:column;gap:9px;
+  }
+  .price{
+    display:flex;align-items:baseline;gap:6px;
+    margin:0;
+    font-size:13.5px;font-weight:800;letter-spacing:-0.02em;
+    color:var(--ink);
+  }
+  .price__label{
+    font-size:10.5px;font-weight:700;color:var(--ink-mute);
+    letter-spacing:.02em;
+  }
+  .cta{
+    display:inline-flex;align-items:center;justify-content:center;gap:7px;
+    width:100%;min-height:42px;
+    padding:0 12px;
+    font-size:13.5px;font-weight:800;letter-spacing:-0.02em;
+    text-decoration:none;
+    color:#FFEAC6;
+    background:var(--cocoa);
+    border:0;border-radius:12px;
+    cursor:pointer;
+    transition:background .16s ease,transform .12s ease,box-shadow .16s ease;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .cta__arrow{transition:transform .16s ease;font-weight:700}
+  .cta:hover{background:#46301A;box-shadow:0 8px 18px -12px rgba(49,33,15,.9)}
+  .cta:hover .cta__arrow{transform:translateX(3px)}
+  .cta:active{transform:scale(.985)}
+  .cta--soon{
+    color:#8A6116;
+    background:#FFF1D6;
+    border:1.5px dashed #E9CE9B;
+  }
+  .cta--soon:hover{background:#FFEAC4;box-shadow:none}
+  .cta--soon:hover .cta__arrow{transform:none}
+
+  /* ── 빈 상태 ──────────────────────────────────────────── */
+  .empty{
+    padding:48px 16px 56px;
+    text-align:center;
+  }
+  .empty[hidden]{display:none}
+  .empty__emoji{font-size:38px;line-height:1;margin-bottom:12px}
+  .empty__title{
+    margin:0;font-size:16px;font-weight:800;letter-spacing:-0.02em;
+  }
+  .empty__desc{
+    margin:7px 0 18px;font-size:13px;color:var(--ink-mute);line-height:1.6;
+  }
+  .empty__btn{
+    height:40px;padding:0 18px;
+    font-size:13px;font-weight:800;
+    color:#FFEAC6;background:var(--cocoa);
+    border:0;border-radius:999px;cursor:pointer;
+  }
+
+  /* ── 푸터 ─────────────────────────────────────────────── */
+  .site-foot{
+    margin-top:44px;
+    padding:26px 0 calc(30px + env(safe-area-inset-bottom));
+    background:var(--cream-deep);
+    border-top:1px solid #F0DEBF;
+  }
+  .foot__brand{
+    display:flex;align-items:center;gap:8px;
+    font-size:16px;font-weight:900;letter-spacing:-0.03em;
+    margin:0 0 4px;
+  }
+  .foot__brand span.handle{
+    font-size:11px;font-weight:600;color:var(--ink-mute);letter-spacing:0;
+  }
+  .foot__tag{
+    margin:0 0 18px;font-size:12.5px;color:var(--ink-mute);
+  }
+  .disclosure{
+    display:flex;gap:10px;
+    padding:14px 15px;
+    background:var(--paper);
+    border:1px solid #EFDDBC;
+    border-left:4px solid var(--honey);
+    border-radius:12px;
+  }
+  .disclosure__mark{
+    flex:0 0 auto;font-size:14px;line-height:1.55;
+  }
+  .disclosure p{
+    margin:0;
+    font-size:12.5px;line-height:1.65;
+    color:#5F4C36;font-weight:600;
+    word-break:keep-all;
+  }
+  .foot__fine{
+    margin:14px 0 0;
+    font-size:11.5px;line-height:1.7;color:#A08B72;
+    word-break:keep-all;
+  }
+  .foot__copy{
+    margin:16px 0 0;
+    font-size:11px;color:#B09B80;
+  }
+
+  /* ── 토스트 ───────────────────────────────────────────── */
+  .toast{
+    position:fixed;
+    left:50%;
+    bottom:calc(20px + env(safe-area-inset-bottom));
+    z-index:60;
+    transform:translate(-50%,18px);
+    display:flex;align-items:center;gap:8px;
+    width:max-content;
+    max-width:min(88vw,440px);
+    padding:12px 16px;
+    font-size:13px;font-weight:700;line-height:1.45;
+    text-align:center;
+    word-break:keep-all;
+    color:#FFF4DF;
+    background:rgba(43,29,14,.95);
+    border-radius:14px;
+    box-shadow:0 16px 34px -16px rgba(0,0,0,.6);
+    opacity:0;visibility:hidden;
+    transition:opacity .22s ease,transform .22s ease,visibility .22s;
+    pointer-events:none;
+  }
+  .toast.is-on{opacity:1;visibility:visible;transform:translate(-50%,0)}
+
+  /* ── 반응형 ───────────────────────────────────────────── */
+  @media (max-width:599px){
+    .wrap{padding:0 16px}
+    .hero{padding:12px 0 18px}
+    .card__media{height:118px}
+    .card__emoji{width:66px;height:66px;font-size:34px}
+    .grid{gap:14px}
+    .list-head{padding:16px 0 10px}
+  }
+  @media (min-width:600px){
+    .hero{padding:26px 0 28px}
+    .hero__sub{font-size:17px}
+    .card__media{height:142px}
+  }
+  @media (min-width:900px){
+    .site-head{padding:20px 0 10px}
+    .hero{padding:24px 0 28px}
+    .hero__title{font-size:46px}
+    .filters{padding:10px 0 12px}
+    .filters .wrap{display:flex;align-items:center;gap:16px}
+    .search{flex:1 1 auto;min-width:0}
+    .chips{flex:0 0 auto;margin-top:0}
+    .search input{height:50px}
+    .list-head{padding:20px 0 12px}
+    .card__media{height:126px}
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{
+      animation-duration:.001ms !important;
+      animation-iteration-count:1 !important;
+      transition-duration:.001ms !important;
+    }
+  }
+  :focus-visible{
+    outline:2.5px solid var(--honey-deep);
+    outline-offset:2px;
+    border-radius:8px;
+  }
+</style>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="꿀픽 홈">
+      <span class="brand__mark" aria-hidden="true">🍯</span>
+      <span class="brand__name">꿀픽</span>
+      <span class="brand__handle">kkul-pick</span>
+    </a>
+    <span class="badge-ad" title="쿠팡 파트너스 활동으로 수수료를 받을 수 있는 페이지입니다">광고 포함</span>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero__inner">
+      <p class="hero__eyebrow">살림 · 생활 큐레이션</p>
+      <h1 class="hero__title">
+        <span class="emoji" aria-hidden="true">🍯</span>꿀픽<span class="handle">(kkul-pick)</span>
+      </h1>
+      <p class="hero__sub">직접 써보고 고른 살림·생활 꿀템 모음</p>
+      <p class="hero__lead">매일 손이 가는 물건만, 하나씩 모아 둡니다.</p>
+      <ul class="criteria">
+        <li><b>01</b>매일 쓸 것</li>
+        <li><b>02</b>관리가 쉬울 것</li>
+        <li><b>03</b>가격이 부담 없을 것</li>
+      </ul>
+      <svg class="hero__deco" viewBox="0 0 250 212" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
+        <g transform="translate(118,106)">
+          <polygon points="0,-40 -34.6,-20 -34.6,20 0,40 34.6,20 34.6,-20"></polygon>
+          <polygon points="69.3,-40 34.6,-20 34.6,20 69.3,40 103.9,20 103.9,-20"></polygon>
+          <polygon points="34.6,-100 0,-80 0,-40 34.6,-20 69.3,-40 69.3,-80"></polygon>
+          <polygon points="34.6,20 0,40 0,80 34.6,100 69.3,80 69.3,40"></polygon>
+        </g>
+      </svg>
+    </div>
+  </section>
+
+  <section class="filters" id="filters" aria-label="꿀템 검색과 카테고리">
+    <div class="wrap">
+      <div class="search">
+        <svg class="search__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"></circle>
+          <path d="m16.5 16.5 4 4"></path>
+        </svg>
+        <label class="sr-only" for="q">꿀템 검색</label>
+        <input id="q" type="search" inputmode="search" autocomplete="off"
+               placeholder="상품명·태그·한 줄평으로 찾기">
+        <button class="search__clear" id="qClear" type="button" aria-label="검색어 지우기">✕</button>
+      </div>
+
+      <div class="chips" id="chips" role="group" aria-label="카테고리 필터">
+        <button class="chip" type="button" data-cat="전체" aria-pressed="true">전체<span class="chip__n"></span></button>
+        <button class="chip" type="button" data-cat="주방·살림" aria-pressed="false">주방·살림<span class="chip__n"></span></button>
+        <button class="chip" type="button" data-cat="가전·테크" aria-pressed="false">가전·테크<span class="chip__n"></span></button>
+        <button class="chip" type="button" data-cat="뷰티·생활" aria-pressed="false">뷰티·생활<span class="chip__n"></span></button>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="list-head">
+      <h2><span class="dot" aria-hidden="true"></span>오늘의 꿀픽</h2>
+      <p class="count" id="count" aria-live="polite"><strong>4</strong>개</p>
+    </div>
+
+    <section class="grid" id="grid" aria-label="추천템 목록"></section>
+
+    <div class="empty" id="empty" hidden>
+      <div class="empty__emoji" aria-hidden="true">🐝</div>
+      <p class="empty__title">조건에 맞는 꿀템이 없어요</p>
+      <p class="empty__desc">검색어를 짧게 줄이거나<br>다른 카테고리를 눌러 보세요.</p>
+      <button class="empty__btn" id="resetBtn" type="button">전체 꿀템 보기</button>
+    </div>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p class="foot__brand"><span aria-hidden="true">🍯</span>꿀픽 <span class="handle">(kkul-pick)</span></p>
+    <p class="foot__tag">직접 써보고 고른 살림·생활 꿀템 모음</p>
+
+    <div class="disclosure">
+      <span class="disclosure__mark" aria-hidden="true">🤝</span>
+      <p>이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+    </div>
+
+    <p class="foot__fine">
+      상품 가격과 재고는 쿠팡 판매 페이지 기준이라 시점에 따라 달라질 수 있어요.
+      구매와 배송은 쿠팡에서 이루어지며, 이 페이지는 상품을 소개만 합니다.
+    </p>
+    <p class="foot__copy">© 2026 꿀픽. All rights reserved.</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ─────────────────────────────────────────────────────────────
+   상품 데이터 (여기만 고치면 됩니다)
+   - no     : 카드에 보이는 번호 (#01). 순서대로
+   - category: "주방·살림" | "가전·테크" | "뷰티·생활"
+   - reason : 한 줄 추천 이유
+   - price  : 가격대 (예: "1만원대")
+   - tags   : 특징 태그 (검색에도 쓰임)
+   - emoji  : 사진이 없을 때 대신 보이는 아이콘
+   - link   : 쿠팡 파트너스 링크. 비워두면 '연결 예정' 안내가 뜸
+   ───────────────────────────────────────────────────────────── */
+const ITEMS = [
+  {
+    no: "01",
+    category: "주방·살림",
+    name: "실리콘 조리도구 5종 세트",
+    reason: "코팅팬에 흠 안 나고, 설거지는 한 번에 끝나요.",
+    price: "1만원대",
+    tags: ["코팅팬 호환", "열탕 소독", "세척 쉬움"],
+    emoji: "🥄",
+    link: ""
+  },
+  {
+    no: "02",
+    category: "주방·살림",
+    name: "스테인리스 접이식 식기건조대",
+    reason: "싱크대 위가 좁아도 접어두면 자리 차지를 안 해요.",
+    price: "2~3만원대",
+    tags: ["접이식", "녹슬지 않음", "원룸 추천"],
+    emoji: "🍽️",
+    link: ""
+  },
+  {
+    no: "03",
+    category: "가전·테크",
+    name: "USB-C 충전식 미니 핸디청소기",
+    reason: "소파 틈새·책상 먼지, 하루 1분이면 끝나요.",
+    price: "2만원대",
+    tags: ["USB-C 충전", "1kg 이하", "책상·침대 옆"],
+    emoji: "🧹",
+    link: ""
+  },
+  {
+    no: "04",
+    category: "뷰티·생활",
+    name: "미니 판고데기 (유닉스)",
+    reason: "앞머리 한 갈래만 손볼 때 꺼내기 좋은 크기예요.",
+    price: "1만원 이하",
+    tags: ["앞머리", "휴대용", "가성비"],
+    emoji: "💇‍♀️",
+    link: ""
+  }
+
+  /* ↓ 이렇게 한 칸 더 붙이면 카드가 추가됩니다
+  ,{
+    no: "05",
+    category: "뷰티·생활",
+    name: "상품 이름",
+    reason: "한 줄 추천 이유",
+    price: "1만원대",
+    tags: ["태그1", "태그2"],
+    emoji: "🧴",
+    link: "https://link.coupang.com/a/..."
+  }
+  */
+];
+
+/* ── 아래는 화면 로직 ───────────────────────────────────── */
+const CAT_CLASS = {
+  "주방·살림": "kitchen",
+  "가전·테크": "tech",
+  "뷰티·생활": "beauty"
+};
+
+const grid   = document.getElementById("grid");
+const empty  = document.getElementById("empty");
+const count  = document.getElementById("count");
+const chips  = document.getElementById("chips");
+const qInput = document.getElementById("q");
+const qClear = document.getElementById("qClear");
+const toast  = document.getElementById("toast");
+const filters = document.getElementById("filters");
+
+let state = { cat: "전체", q: "" };
+
+const esc = (s) => String(s == null ? "" : s)
+  .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+  .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+
+const norm = (s) => String(s || "").toLowerCase().replace(/\s+/g, "");
+
+function matches(item) {
+  if (state.cat !== "전체" && item.category !== state.cat) return false;
+  if (!state.q) return true;
+  const hay = norm([item.name, item.reason, item.category, (item.tags || []).join(" ")].join(" "));
+  const tokens = state.q.toLowerCase().split(/\s+/).filter(Boolean).map(norm);
+  return tokens.every(t => hay.includes(t));
+}
+
+function cardHTML(item, i) {
+  const cls = CAT_CLASS[item.category] || "kitchen";
+  const hasLink = typeof item.link === "string" && item.link.trim() !== "";
+  const tags = (item.tags || []).map(t => `<li>${esc(t)}</li>`).join("");
+
+  const cta = hasLink
+    ? `<a class="cta" href="${esc(item.link)}" target="_blank" rel="noopener noreferrer sponsored"
+          aria-label="${esc(item.name)} — 쿠팡에서 최저가 보기 (새 창)">
+         쿠팡에서 최저가 보기 <span class="cta__arrow" aria-hidden="true">→</span>
+       </a>`
+    : `<button class="cta cta--soon" type="button" data-soon="1"
+          aria-label="${esc(item.name)} — 쿠팡 링크 연결 예정">
+         쿠팡에서 최저가 보기 <span class="cta__arrow" aria-hidden="true">→</span>
+       </button>`;
+
+  return `
+    <article class="card" style="animation-delay:${Math.min(i * 55, 220)}ms">
+      <div class="card__media" data-cat="${cls}" aria-hidden="true">
+        <span class="card__no" aria-hidden="true">#${esc(item.no)}</span>
+        <span class="card__emoji" aria-hidden="true">${esc(item.emoji)}</span>
+        <span class="badge">${esc(item.category)}</span>
+      </div>
+      <div class="card__body">
+        <h3 class="card__name">${esc(item.name)}</h3>
+        <p class="card__reason">${esc(item.reason)}</p>
+        <ul class="tags">${tags}</ul>
+        <div class="card__foot">
+          <p class="price"><span class="price__label">가격대</span>${esc(item.price)}</p>
+          ${cta}
+        </div>
+      </div>
+    </article>`;
+}
+
+function render() {
+  const list = ITEMS.filter(matches);
+  grid.innerHTML = list.map(cardHTML).join("");
+  empty.hidden = list.length > 0;
+  count.innerHTML = `<strong>${list.length}</strong>개`;
+  grid.hidden = list.length === 0;
+}
+
+function setCat(cat) {
+  state.cat = cat;
+  Array.from(chips.querySelectorAll(".chip")).forEach(btn => {
+    btn.setAttribute("aria-pressed", String(btn.dataset.cat === cat));
+  });
+  render();
+}
+
+/* 칩 개수 표시 */
+(function fillChipCounts() {
+  const counts = { "전체": ITEMS.length };
+  ITEMS.forEach(it => { counts[it.category] = (counts[it.category] || 0) + 1; });
+  chips.querySelectorAll(".chip").forEach(btn => {
+    const n = counts[btn.dataset.cat] || 0;
+    btn.querySelector(".chip__n").textContent = n;
+  });
+})();
+
+/* 이벤트 */
+chips.addEventListener("click", (e) => {
+  const btn = e.target.closest(".chip");
+  if (btn) setCat(btn.dataset.cat);
+});
+
+qInput.addEventListener("input", () => {
+  state.q = qInput.value.trim();
+  qClear.classList.toggle("is-visible", qInput.value.length > 0);
+  render();
+});
+
+qClear.addEventListener("click", () => {
+  qInput.value = "";
+  state.q = "";
+  qClear.classList.remove("is-visible");
+  render();
+  qInput.focus();
+});
+
+document.getElementById("resetBtn").addEventListener("click", () => {
+  qInput.value = "";
+  state.q = "";
+  qClear.classList.remove("is-visible");
+  setCat("전체");
+});
+
+/* 링크가 아직 없는 카드 → 안내 토스트 */
+let toastTimer = null;
+grid.addEventListener("click", (e) => {
+  const btn = e.target.closest("[data-soon]");
+  if (!btn) return;
+  showToast("🍯 쿠팡 파트너스 링크 연결 예정이에요");
+});
+
+function showToast(msg) {
+  toast.textContent = msg;
+  toast.classList.add("is-on");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove("is-on"), 2600);
+}
+
+/* 검색/칩 바가 상단에 붙었을 때 그림자 */
+/* 검색/칩 바가 상단에 붙었을 때 그림자 */
+(function stickyShadow() {
+  let ticking = false;
+  const update = () => {
+    filters.classList.toggle("is-stuck", filters.getBoundingClientRect().top <= 0);
+    ticking = false;
+  };
+  window.addEventListener("scroll", () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(update);
+  }, { passive: true });
+  update();
+})();
+
+render();
+</script>
+</body>
+</html>
