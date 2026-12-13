@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>🍯 꿀픽 (kkul-pick) — 직접 써보고 고른 살림·생활 꿀템 모음</title>
-<meta name="description" content="직접 써보고 고른 살림·생활 꿀템 모음. 주방·살림, 가전·테크, 뷰티·생활 카테고리별 추천템을 한 페이지에서.">
+<title>🍯 꿀픽 (kkul-pick) — 리뷰·재구매 많은 살림·생활 꿀템 모음</title>
+<meta name="description" content="리뷰와 재구매가 많은 살림·생활 꿀템 모음. 육아·반려, 뷰티·테크, 홈데코 카테고리별 추천템을 한 페이지에서.">
 <meta name="theme-color" content="#FFF8EC">
 <meta name="color-scheme" content="light">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="꿀픽 (kkul-pick)">
 <meta property="og:title" content="🍯 꿀픽 (kkul-pick)">
-<meta property="og:description" content="직접 써보고 고른 살림·생활 꿀템 모음">
+<meta property="og:description" content="리뷰·재구매 많은 살림·생활 꿀템 모음">
 <meta property="og:url" content="https://kkul-pick.github.io/">
 <meta name="twitter:card" content="summary">
 <link rel="canonical" href="https://kkul-pick.github.io/">
@@ -340,9 +340,9 @@
     opacity:.5;
     pointer-events:none;
   }
-  .card__media[data-cat="kitchen"]{background:linear-gradient(135deg,#FFE7BB,#FFD189 62%,#F8BE63)}
-  .card__media[data-cat="tech"]{background:linear-gradient(135deg,#EAF1EA,#D3E2DA 62%,#BAD5C8)}
+  .card__media[data-cat="care"]{background:linear-gradient(135deg,#E1F1F7,#C6E3EE 62%,#A9D3E2)}
   .card__media[data-cat="beauty"]{background:linear-gradient(135deg,#FCE4E1,#F7CBC8 62%,#EFB4B0)}
+  .card__media[data-cat="deco"]{background:linear-gradient(135deg,#E8F1E2,#CFE4C6 62%,#B2D1A6)}
   .card__emoji{
     position:relative;z-index:1;
     display:grid;place-items:center;
@@ -591,11 +591,11 @@
       <h1 class="hero__title">
         <span class="emoji" aria-hidden="true">🍯</span>꿀픽<span class="handle">(kkul-pick)</span>
       </h1>
-      <p class="hero__sub">직접 써보고 고른 살림·생활 꿀템 모음</p>
+      <p class="hero__sub">리뷰·재구매 많은 살림·생활 꿀템 모음</p>
       <p class="hero__lead">매일 손이 가는 물건만, 하나씩 모아 둡니다.</p>
       <ul class="criteria">
         <li><b>01</b>매일 쓸 것</li>
-        <li><b>02</b>관리가 쉬울 것</li>
+        <li><b>02</b>재구매 많은 것</li>
         <li><b>03</b>가격이 부담 없을 것</li>
       </ul>
       <svg class="hero__deco" viewBox="0 0 250 212" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
@@ -624,9 +624,9 @@
 
       <div class="chips" id="chips" role="group" aria-label="카테고리 필터">
         <button class="chip" type="button" data-cat="전체" aria-pressed="true">전체<span class="chip__n"></span></button>
-        <button class="chip" type="button" data-cat="주방·살림" aria-pressed="false">주방·살림<span class="chip__n"></span></button>
-        <button class="chip" type="button" data-cat="가전·테크" aria-pressed="false">가전·테크<span class="chip__n"></span></button>
-        <button class="chip" type="button" data-cat="뷰티·생활" aria-pressed="false">뷰티·생활<span class="chip__n"></span></button>
+        <button class="chip" type="button" data-cat="육아·반려" aria-pressed="false">육아·반려<span class="chip__n"></span></button>
+        <button class="chip" type="button" data-cat="뷰티·테크" aria-pressed="false">뷰티·테크<span class="chip__n"></span></button>
+        <button class="chip" type="button" data-cat="홈데코" aria-pressed="false">홈데코<span class="chip__n"></span></button>
       </div>
     </div>
   </section>
@@ -651,7 +651,7 @@
 <footer class="site-foot">
   <div class="wrap">
     <p class="foot__brand"><span aria-hidden="true">🍯</span>꿀픽 <span class="handle">(kkul-pick)</span></p>
-    <p class="foot__tag">직접 써보고 고른 살림·생활 꿀템 모음</p>
+    <p class="foot__tag">리뷰·재구매 많은 살림·생활 꿀템 모음</p>
 
     <div class="disclosure">
       <span class="disclosure__mark" aria-hidden="true">🤝</span>
@@ -672,7 +672,7 @@
 /* ─────────────────────────────────────────────────────────────
    상품 데이터 (여기만 고치면 됩니다)
    - no     : 카드에 보이는 번호 (#01). 순서대로
-   - category: "주방·살림" | "가전·테크" | "뷰티·생활"
+   - category: "육아·반려" | "뷰티·테크" | "홈데코"
    - reason : 한 줄 추천 이유
    - price  : 가격대 (예: "1만원대")
    - tags   : 특징 태그 (검색에도 쓰임)
@@ -682,49 +682,49 @@
 const ITEMS = [
   {
     no: "01",
-    category: "주방·살림",
-    name: "실리콘 조리도구 5종 세트",
-    reason: "코팅팬에 흠 안 나고, 설거지는 한 번에 끝나요.",
-    price: "1만원대",
-    tags: ["코팅팬 호환", "열탕 소독", "세척 쉬움"],
-    emoji: "🥄",
+    category: "육아·반려",
+    name: "발진 덜한 데일리 팬티형 기저귀",
+    reason: "재구매 많은 데일리 기저귀. 얇고 통기성 좋아 낮에도 덜 답답해요.",
+    price: "3~4만원대",
+    tags: ["팬티형", "통기성", "대형팩"],
+    emoji: "👶",
     link: ""
   },
   {
     no: "02",
-    category: "주방·살림",
-    name: "스테인리스 접이식 식기건조대",
-    reason: "싱크대 위가 좁아도 접어두면 자리 차지를 안 해요.",
+    category: "육아·반려",
+    name: "기호성 좋은 데일리 강아지 사료",
+    reason: "입 짧은 아이도 잘 먹는다는 후기가 많은 사료. 소포장으로 시작하기 좋아요.",
     price: "2~3만원대",
-    tags: ["접이식", "녹슬지 않음", "원룸 추천"],
-    emoji: "🍽️",
+    tags: ["기호성", "소포장", "전연령"],
+    emoji: "🐶",
     link: ""
   },
   {
     no: "03",
-    category: "가전·테크",
-    name: "USB-C 충전식 미니 핸디청소기",
-    reason: "소파 틈새·책상 먼지, 하루 1분이면 끝나요.",
-    price: "2만원대",
-    tags: ["USB-C 충전", "1kg 이하", "책상·침대 옆"],
-    emoji: "🧹",
+    category: "뷰티·테크",
+    name: "휴대하기 좋은 미니 판고데기",
+    reason: "1만원대 가성비. 파우치에 쏙 들어가 여행지에서 앞머리 손질하기 좋아요.",
+    price: "1만원대",
+    tags: ["가성비", "여행용", "앞머리"],
+    emoji: "💇‍♀️",
     link: ""
   },
   {
     no: "04",
-    category: "뷰티·생활",
-    name: "미니 판고데기 (유닉스)",
-    reason: "앞머리 한 갈래만 손볼 때 꺼내기 좋은 크기예요.",
-    price: "1만원 이하",
-    tags: ["앞머리", "휴대용", "가성비"],
-    emoji: "💇‍♀️",
+    category: "홈데코",
+    name: "공간 차지 없는 벽걸이 크리스마스 트리",
+    reason: "자취방·좁은 거실에도 벽에 붙이면 끝. 트리 놓을 자리가 없을 때 좋아요.",
+    price: "1~2만원대",
+    tags: ["벽걸이형", "자취방", "크리스마스"],
+    emoji: "🎄",
     link: ""
   }
 
   /* ↓ 이렇게 한 칸 더 붙이면 카드가 추가됩니다
   ,{
     no: "05",
-    category: "뷰티·생활",
+    category: "홈데코",
     name: "상품 이름",
     reason: "한 줄 추천 이유",
     price: "1만원대",
@@ -737,9 +737,9 @@ const ITEMS = [
 
 /* ── 아래는 화면 로직 ───────────────────────────────────── */
 const CAT_CLASS = {
-  "주방·살림": "kitchen",
-  "가전·테크": "tech",
-  "뷰티·생활": "beauty"
+  "육아·반려": "care",
+  "뷰티·테크": "beauty",
+  "홈데코": "deco"
 };
 
 const grid   = document.getElementById("grid");
@@ -768,7 +768,7 @@ function matches(item) {
 }
 
 function cardHTML(item, i) {
-  const cls = CAT_CLASS[item.category] || "kitchen";
+  const cls = CAT_CLASS[item.category] || "care";
   const hasLink = typeof item.link === "string" && item.link.trim() !== "";
   const tags = (item.tags || []).map(t => `<li>${esc(t)}</li>`).join("");
 
