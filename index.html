@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>🍯 꿀픽 (kkul-pick) — 리뷰·재구매 많은 살림·생활 꿀템 모음</title>
-<meta name="description" content="리뷰와 재구매가 많은 살림·생활 꿀템 모음. 육아·반려, 뷰티·테크, 홈데코 카테고리별 추천템을 한 페이지에서.">
+<title>🍯 꿀픽 (kkul-pick) — 살림부터 뷰티까지, 매일 쓰는 생활 꿀템</title>
+<meta name="description" content="상품 번호로 찾는 생활 꿀템 모음. 육아, 뷰티, 홈데코 카테고리별 추천템을 한 페이지에서.">
 <meta name="theme-color" content="#FFF8EC">
 <meta name="color-scheme" content="light">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="꿀픽 (kkul-pick)">
 <meta property="og:title" content="🍯 꿀픽 (kkul-pick)">
-<meta property="og:description" content="리뷰·재구매 많은 살림·생활 꿀템 모음">
+<meta property="og:description" content="살림부터 뷰티까지, 매일 쓰는 생활 꿀템">
 <meta property="og:url" content="https://kkul-pick.github.io/">
 <meta name="twitter:card" content="summary">
 <link rel="canonical" href="https://kkul-pick.github.io/">
@@ -569,6 +569,16 @@
     outline-offset:2px;
     border-radius:8px;
   }
+
+  .disclosure{margin:12px 0 0;max-width:none;padding:10px 14px}
+  .card__media{height:156px}
+  .art{height:144px;width:100%;z-index:1;filter:drop-shadow(0 6px 5px #43241422)}
+  .card__no{z-index:2}
+  .card__reason,.card__name{display:block;overflow:visible}
+  .copy{margin-left:auto;background:none;border:0;color:#654119;font:inherit;font-size:12px;padding:10px 2px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+  .grid[hidden]{display:none}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,238px),1fr))}
+  #all{border:1px solid #dbb470;border-radius:20px;padding:8px 14px;background:#fff;color:#55350c;cursor:pointer}
 </style>
 </head>
 <body>
@@ -591,13 +601,9 @@
       <h1 class="hero__title">
         <span class="emoji" aria-hidden="true">🍯</span>꿀픽<span class="handle">(kkul-pick)</span>
       </h1>
-      <p class="hero__sub">리뷰·재구매 많은 살림·생활 꿀템 모음</p>
-      <p class="hero__lead">매일 손이 가는 물건만, 하나씩 모아 둡니다.</p>
-      <ul class="criteria">
-        <li><b>01</b>매일 쓸 것</li>
-        <li><b>02</b>재구매 많은 것</li>
-        <li><b>03</b>가격이 부담 없을 것</li>
-      </ul>
+      <p class="hero__sub">살림부터 뷰티까지, 매일 쓰는 생활 꿀템</p>
+      <p class="hero__lead">영상에서 본 상품은 번호로 찾아보세요.</p>
+
       <svg class="hero__deco" viewBox="0 0 250 212" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
         <g transform="translate(118,106)">
           <polygon points="0,-40 -34.6,-20 -34.6,20 0,40 34.6,20 34.6,-20"></polygon>
@@ -616,27 +622,32 @@
           <circle cx="11" cy="11" r="7"></circle>
           <path d="m16.5 16.5 4 4"></path>
         </svg>
-        <label class="sr-only" for="q">꿀템 검색</label>
+        <label class="sr-only" for="q">상품 번호 또는 상품명 검색</label>
         <input id="q" type="search" inputmode="search" autocomplete="off"
-               placeholder="상품명·태그·한 줄평으로 찾기">
+               placeholder="상품 번호(예: 02) 또는 상품명 검색">
         <button class="search__clear" id="qClear" type="button" aria-label="검색어 지우기">✕</button>
       </div>
 
       <div class="chips" id="chips" role="group" aria-label="카테고리 필터">
         <button class="chip" type="button" data-cat="전체" aria-pressed="true">전체<span class="chip__n"></span></button>
-        <button class="chip" type="button" data-cat="육아·반려" aria-pressed="false">육아·반려<span class="chip__n"></span></button>
-        <button class="chip" type="button" data-cat="뷰티·테크" aria-pressed="false">뷰티·테크<span class="chip__n"></span></button>
+        <button class="chip" type="button" data-cat="육아" aria-pressed="false">육아<span class="chip__n"></span></button>
+        <button class="chip" type="button" data-cat="뷰티" aria-pressed="false">뷰티<span class="chip__n"></span></button>
         <button class="chip" type="button" data-cat="홈데코" aria-pressed="false">홈데코<span class="chip__n"></span></button>
       </div>
     </div>
   </section>
 
   <div class="wrap">
+    <div class="disclosure">
+      <span class="disclosure__mark" aria-hidden="true">🤝</span>
+      <p>이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+    </div>
     <div class="list-head">
       <h2><span class="dot" aria-hidden="true"></span>오늘의 꿀픽</h2>
       <p class="count" id="count" aria-live="polite"><strong>4</strong>개</p>
     </div>
 
+    <button id="all" hidden type="button">← 전체 상품 보기</button>
     <section class="grid" id="grid" aria-label="추천템 목록"></section>
 
     <div class="empty" id="empty" hidden>
@@ -651,12 +662,9 @@
 <footer class="site-foot">
   <div class="wrap">
     <p class="foot__brand"><span aria-hidden="true">🍯</span>꿀픽 <span class="handle">(kkul-pick)</span></p>
-    <p class="foot__tag">리뷰·재구매 많은 살림·생활 꿀템 모음</p>
+    <p class="foot__tag">살림부터 뷰티까지, 매일 쓰는 생활 꿀템</p>
 
-    <div class="disclosure">
-      <span class="disclosure__mark" aria-hidden="true">🤝</span>
-      <p>이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
-    </div>
+
 
     <p class="foot__fine">
       상품 가격과 재고는 쿠팡 판매 페이지 기준이라 시점에 따라 달라질 수 있어요.
@@ -672,7 +680,7 @@
 /* ─────────────────────────────────────────────────────────────
    상품 데이터 (여기만 고치면 됩니다)
    - no     : 카드에 보이는 번호 (#01). 순서대로
-   - category: "육아·반려" | "뷰티·테크" | "홈데코"
+   - category: "육아" | "뷰티" | "홈데코"
    - reason : 한 줄 추천 이유
    - price  : 가격대 (예: "1만원대")
    - tags   : 특징 태그 (검색에도 쓰임)
@@ -682,19 +690,19 @@
 const ITEMS = [
   {
     no: "01",
-    category: "육아·반려",
+    category: "육아",
     name: "하기스 2025 네이처메이드 밴드형 기저귀 (2단계, 116매)",
-    reason: "밴드형 구매 2위, 한 달간 6,000명 이상 구매한 데일리 기저귀.",
+    reason: "매일 갈아 주는 기저귀를 넉넉히 준비할 때 좋은 116매 구성. 주문 전 2단계가 맞는지 확인하세요.",
     price: "3만원대",
-    tags: ["밴드형", "남여공용", "116매"],
+    tags: ["밴드형", "남녀공용", "116매"],
     emoji: "👶",
     link: "https://link.coupang.com/a/jr36TrxLBQ"
   },
   {
     no: "02",
-    category: "뷰티·테크",
+    category: "뷰티",
     name: "아렌 LPP 트리트먼트 펌&컬러 1L (본품+리필 1+1)",
-    reason: "직접 써보니 머릿결이 엄청 부드러워진 SNS 입소문 트리트먼트. 1+1 대용량이라 가성비 좋아요.",
+    reason: "염색이나 펌 후 모발 관리에 쓰기 좋은 대용량 구성. 본품을 다 쓰면 리필로 채워 쓰세요.",
     price: "1만원대",
     tags: ["본품+리필", "대용량", "손상모케어"],
     emoji: "🧴",
@@ -702,9 +710,9 @@ const ITEMS = [
   },
   {
     no: "03",
-    category: "뷰티·테크",
+    category: "뷰티",
     name: "유닉스 세라믹 판고데기 (UCI-A2521N)",
-    reason: "로켓배송 인기 세라믹 판고데기. 데일리 스타일링에 무난한 가성비 모델이에요.",
+    reason: "앞머리를 정돈하거나 머리끝에 가볍게 컬을 넣을 때 쓰기 좋은 세라믹 판고데기예요.",
     price: "2만원대",
     tags: ["세라믹", "로켓배송", "데일리"],
     emoji: "💇‍♀️",
@@ -714,7 +722,7 @@ const ITEMS = [
     no: "04",
     category: "홈데코",
     name: "로쉘홈 풍성한 크리스마스 벽트리 창문트리 풀세트",
-    reason: "한 달간 300명 이상 구매한 판매자로켓 벽트리. 전구·오너먼트·리본·후크까지 한 번에 들어 있어요.",
+    reason: "트리 놓을 자리가 좁다면 벽이나 창문을 활용해 보세요. 전구와 장식, 리본, 후크가 함께 들어 있어요.",
     price: "2만원대",
     tags: ["벽트리", "풀세트", "로켓배송"],
     emoji: "🎄",
@@ -737,8 +745,8 @@ const ITEMS = [
 
 /* ── 아래는 화면 로직 ───────────────────────────────────── */
 const CAT_CLASS = {
-  "육아·반려": "care",
-  "뷰티·테크": "beauty",
+  "육아": "care",
+  "뷰티": "beauty",
   "홈데코": "deco"
 };
 
@@ -762,9 +770,23 @@ const norm = (s) => String(s || "").toLowerCase().replace(/\s+/g, "");
 function matches(item) {
   if (state.cat !== "전체" && item.category !== state.cat) return false;
   if (!state.q) return true;
+  const number = state.q.match(/^#?(\d+)번?$/);
+  if (number && (number[1].length <= 2 || /^#|번$/.test(state.q))) return Number(item.no) === Number(number[1]);
   const hay = norm([item.name, item.reason, item.category, (item.tags || []).join(" ")].join(" "));
   const tokens = state.q.toLowerCase().split(/\s+/).filter(Boolean).map(norm);
   return tokens.every(t => hay.includes(t));
+}
+
+// 실제 사진이 있으면 ITEMS에 image 속성으로 경로를 지정합니다.
+function media(item) {
+  if(item.image) return '<img class="art" style="object-fit:contain" alt="" src="'+esc(item.image)+'">';
+  const art = {
+    "01": '<g transform="rotate(-8 110 75)"><rect x="52" y="28" width="116" height="91" rx="13" fill="#fffefa"/><path d="M53 52H167V40Q167 29 155 29H65Q53 29 53 40Z" fill="#428eae"/><path d="M57 100Q110 76 163 100V109Q163 116 154 116H66Q57 116 57 109Z" fill="#a5dbed"/><g fill="#ecb770"><circle cx="90" cy="64" r="9"/><circle cx="130" cy="64" r="9"/><ellipse cx="110" cy="78" rx="24" ry="21"/></g><ellipse cx="110" cy="84" rx="12" ry="9" fill="#fff3dc"/><path d="M101 75h1m16 0h1m-11 7h4" stroke="#593e32" stroke-width="4" stroke-linecap="round"/></g>',
+    "02": '<path d="M111 49L132 29H165L169 120H108Z" fill="#fff3df"/><path d="M118 39l10-10" stroke="#703c38" stroke-width="10"/><rect x="131" y="64" width="29" height="33" rx="4" fill="#ebad88"/><path d="M88 39V18H61" fill="none" stroke="#502f32" stroke-width="7" stroke-linejoin="round"/><rect x="75" y="27" width="26" height="14" rx="3" fill="#814637"/><rect x="58" y="38" width="60" height="85" rx="13" fill="#a45039"/><rect x="63" y="58" width="50" height="43" rx="3" fill="#fff2cd"/><text x="88" y="84" fill="#683027" font-size="15" font-weight="bold" text-anchor="middle">LPP</text>',
+    "03": '<g transform="rotate(-26 110 70)" stroke-linecap="round" fill="none"><path d="M39 69Q10 68 23 46T3 28" stroke="#41343f" stroke-width="5"/><path d="M184 46L40 69L184 93" stroke="#3f3444" stroke-width="19" stroke-linejoin="round"/><path d="M115 65L181 54M115 74L181 84" stroke="#f4bc89" stroke-width="5"/><circle cx="45" cy="69" r="6" fill="#e9ae93"/><path d="M78 62h5" stroke="#7cdbc2" stroke-width="3"/></g>',
+    "04": '<path d="M110 20L75 63H88L63 90H79L50 119H170L141 90H157L132 63H145Z" fill="#25624e"/><path d="M85 53Q108 73 138 55M73 80Q111 104 148 78M63 106Q117 126 157 104" fill="none" stroke="#ffe4a0" stroke-width="3"/><path d="M110 6l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1Z" fill="#ffc33e"/><g fill="#ff7658"><circle cx="98" cy="61" r="6"/><circle cx="129" cy="86" r="6"/><circle cx="86" cy="111" r="6"/></g><g fill="#fff4cf"><circle cx="118" cy="49" r="4"/><circle cx="93" cy="80" r="4"/><circle cx="121" cy="110" r="4"/></g>'
+  };
+  return art[item.no] ? '<svg class="art" viewBox="0 0 220 140">'+art[item.no]+'</svg>' : esc(item.emoji);
 }
 
 function cardHTML(item, i) {
@@ -773,20 +795,20 @@ function cardHTML(item, i) {
   const tags = (item.tags || []).map(t => `<li>${esc(t)}</li>`).join("");
 
   const cta = hasLink
-    ? `<a class="cta" href="${esc(item.link)}" target="_blank" rel="noopener noreferrer sponsored"
-          aria-label="${esc(item.name)} — 쿠팡에서 최저가 보기 (새 창)">
-         쿠팡에서 최저가 보기 <span class="cta__arrow" aria-hidden="true">→</span>
+    ? `<a class="cta" data-no="${esc(item.no)}" href="${esc(item.link)}" target="_blank" rel="noopener noreferrer sponsored"
+          aria-label="${esc(item.name)} — 쿠팡에서 현재 가격 보기 (새 창)">
+         쿠팡에서 현재 가격 보기 <span class="cta__arrow" aria-hidden="true">→</span>
        </a>`
     : `<button class="cta cta--soon" type="button" data-soon="1"
           aria-label="${esc(item.name)} — 쿠팡 링크 연결 예정">
-         쿠팡에서 최저가 보기 <span class="cta__arrow" aria-hidden="true">→</span>
+         쿠팡에서 현재 가격 보기 <span class="cta__arrow" aria-hidden="true">→</span>
        </button>`;
 
   return `
     <article class="card" style="animation-delay:${Math.min(i * 55, 220)}ms">
       <div class="card__media" data-cat="${cls}" aria-hidden="true">
         <span class="card__no" aria-hidden="true">#${esc(item.no)}</span>
-        <span class="card__emoji" aria-hidden="true">${esc(item.emoji)}</span>
+        ${media(item)}
         <span class="badge">${esc(item.category)}</span>
       </div>
       <div class="card__body">
@@ -794,14 +816,35 @@ function cardHTML(item, i) {
         <p class="card__reason">${esc(item.reason)}</p>
         <ul class="tags">${tags}</ul>
         <div class="card__foot">
-          <p class="price"><span class="price__label">가격대</span>${esc(item.price)}</p>
+          <p class="price"><span class="price__label">가격대</span>${esc(item.price)}<button type="button" class="copy" data-no="${esc(item.no)}" aria-label="${esc(item.no)}번 꿀픽 링크 복사">링크 복사</button></p>
           ${cta}
         </div>
       </div>
     </article>`;
 }
 
+const allBtn = document.getElementById("all");
+allBtn.onclick = () => document.getElementById("resetBtn").click();
+grid.addEventListener("click", async e => {
+  const copy = e.target.closest(".copy");
+  if (copy) {
+    const url = new URL(location.pathname, location.origin);
+    url.searchParams.set("pick", copy.dataset.no);
+    try {
+      await navigator.clipboard.writeText(url.href);
+      showToast("#" + copy.dataset.no + " 상품 링크를 복사했어요");
+    } catch { window.prompt("상품 링크를 복사하세요", url.href); }
+  }
+  const link = e.target.closest("a.cta");
+  if (link) (window.dataLayer ||= []).push({event:"coupang_click", product_no:link.dataset.no});
+});
 function render() {
+  allBtn.hidden = !state.q;
+  const url = new URL(location.href);
+  if (url.searchParams.has("pick") && state.q !== "#" + url.searchParams.get("pick")) {
+    url.searchParams.delete("pick");
+    history.replaceState(null, "", url);
+  }
   const list = ITEMS.filter(matches);
   grid.innerHTML = list.map(cardHTML).join("");
   empty.hidden = list.length > 0;
@@ -830,7 +873,13 @@ function setCat(cat) {
 /* 이벤트 */
 chips.addEventListener("click", (e) => {
   const btn = e.target.closest(".chip");
-  if (btn) setCat(btn.dataset.cat);
+  if (btn) {
+    if (/^#?\d{1,2}번?$/.test(state.q)) {
+      qInput.value = state.q = "";
+      qClear.classList.remove("is-visible");
+    }
+    setCat(btn.dataset.cat);
+  }
 });
 
 qInput.addEventListener("input", () => {
@@ -885,6 +934,11 @@ function showToast(msg) {
   update();
 })();
 
+const pick = new URLSearchParams(location.search).get("pick");
+if (ITEMS.some(item => item.no === pick)) {
+  qInput.value = state.q = "#" + pick;
+  qClear.classList.add("is-visible");
+}
 render();
 </script>
 </body>
