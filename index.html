@@ -701,6 +701,7 @@ const ITEMS = [
   {
     no: "02",
     category: "뷰티",
+    image: "aren02.png",
     name: "아렌 LPP 트리트먼트 펌&컬러 1L (본품+리필 1+1)",
     reason: "염색이나 펌 후 모발 관리에 쓰기 좋은 대용량 구성. 본품을 다 쓰면 리필로 채워 쓰세요.",
     price: "1만원대",
@@ -808,7 +809,7 @@ function cardHTML(item, i) {
     <article class="card" style="animation-delay:${Math.min(i * 55, 220)}ms">
       <div class="card__media" data-cat="${cls}" aria-hidden="true">
         <span class="card__no" aria-hidden="true">#${esc(item.no)}</span>
-        ${media(item)}
+        ${media(item)}${item.image === "aren02.png" ? '<small style="position:absolute;bottom:6px;right:9px;font-size:10px;color:#62413a">AI 구성 예시</small>' : ""}
         <span class="badge">${esc(item.category)}</span>
       </div>
       <div class="card__body">
