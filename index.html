@@ -690,8 +690,9 @@
 const ITEMS = [
   {
     no: "01",
+    image: "pick01.png",
     category: "육아",
-    name: "하기스 2025 네이처메이드 밴드형 기저귀 (2단계, 116매)",
+    name: "하기스 2025 네이처메이드 밴드형 기저귀 (2단계, 58매 × 2팩 총 116매)",
     reason: "매일 갈아 주는 기저귀를 넉넉히 준비할 때 좋은 116매 구성. 주문 전 2단계가 맞는지 확인하세요.",
     price: "3만원대",
     tags: ["밴드형", "남녀공용", "116매"],
@@ -711,6 +712,7 @@ const ITEMS = [
   },
   {
     no: "03",
+    image: "pick03.png",
     category: "뷰티",
     name: "유닉스 세라믹 판고데기 (UCI-A2521N)",
     reason: "앞머리를 정돈하거나 머리끝에 가볍게 컬을 넣을 때 쓰기 좋은 세라믹 판고데기예요.",
@@ -721,6 +723,7 @@ const ITEMS = [
   },
   {
     no: "04",
+    image: "pick04.png",
     category: "홈데코",
     name: "로쉘홈 풍성한 크리스마스 벽트리 창문트리 풀세트",
     reason: "트리 놓을 자리가 좁다면 벽이나 창문을 활용해 보세요. 전구와 장식, 리본, 후크가 함께 들어 있어요.",
@@ -809,7 +812,7 @@ function cardHTML(item, i) {
     <article class="card" style="animation-delay:${Math.min(i * 55, 220)}ms">
       <div class="card__media" data-cat="${cls}" aria-hidden="true">
         <span class="card__no" aria-hidden="true">#${esc(item.no)}</span>
-        ${media(item)}${item.image === "aren02.png" ? '<small style="position:absolute;bottom:6px;right:9px;font-size:10px;color:#62413a">AI 구성 예시</small>' : ""}
+        ${media(item)}${item.image ? '<small style="position:absolute;bottom:6px;right:6px;z-index:3;background:#fffc;padding:2px 5px;border-radius:6px;font-size:10px;color:#62413a">AI 구성 예시</small>' : ""}
         <span class="badge">${esc(item.category)}</span>
       </div>
       <div class="card__body">
