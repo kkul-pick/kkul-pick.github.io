@@ -292,7 +292,7 @@
 
   .empty {
     display: flex; flex-direction: column; align-items: center; text-align: center;
-    padding: 36px 20px 30px; color: var(--muted);
+    margin-top: 14px; padding: 36px 20px 30px; color: var(--muted);
     background: var(--card); border: 1px solid var(--hair); border-radius: var(--r-lg); box-shadow: var(--shadow);
   }
   .empty svg { width: 62px; height: 80px; opacity: 0.3; margin-bottom: 12px; }
@@ -638,6 +638,8 @@
   }
   @media (prefers-color-scheme: dark) {
     .toast { background: #232A33; border: 1px solid var(--hair-2); }
+    /* 밝은 앰버 바탕 위 글자는 어둡게 (대비 확보) */
+    .dd.today, .ov-chip[data-u="today"], .pick { color: #1B1205; }
   }
 
   @media (min-width: 720px) {
