@@ -685,6 +685,8 @@
    - price  : 가격대 (예: "1만원대")
    - tags   : 특징 태그 (검색에도 쓰임)
    - emoji  : 사진이 없을 때 대신 보이는 아이콘
+   - image  : 실제 상품 사진 파일명 (있으면 그 사진을 보여줌)
+   - aiPreview: true 로 두면 사진 위에 'AI 구성 예시' 표시가 붙음. 실제 상품 사진에는 쓰지 않음
    - link   : 쿠팡 파트너스 링크. 비워두면 '연결 예정' 안내가 뜸
    ───────────────────────────────────────────────────────────── */
 const ITEMS = [
@@ -727,7 +729,7 @@ const ITEMS = [
     category: "홈데코",
     name: "로쉘홈 풍성한 크리스마스 벽트리 창문트리 풀세트",
     reason: "트리 놓을 자리가 좁다면 벽이나 창문을 활용해 보세요. 전구와 장식, 리본, 후크가 함께 들어 있어요.",
-    price: "2만원대",
+    price: "1만원대",
     tags: ["벽트리", "풀세트", "로켓배송"],
     emoji: "🎄",
     link: "https://link.coupang.com/a/jtc4MTQYI8"
@@ -812,7 +814,7 @@ function cardHTML(item, i) {
     <article class="card" style="animation-delay:${Math.min(i * 55, 220)}ms">
       <div class="card__media" data-cat="${cls}" aria-hidden="true">
         <span class="card__no" aria-hidden="true">#${esc(item.no)}</span>
-        ${media(item)}${item.image ? '<small style="position:absolute;bottom:6px;right:6px;z-index:3;background:#fffc;padding:2px 5px;border-radius:6px;font-size:10px;color:#62413a">AI 구성 예시</small>' : ""}
+        ${media(item)}${item.aiPreview ? '<small style="position:absolute;bottom:6px;right:6px;z-index:3;background:#fffc;padding:2px 5px;border-radius:6px;font-size:10px;color:#62413a">AI 구성 예시</small>' : ""}
         <span class="badge">${esc(item.category)}</span>
       </div>
       <div class="card__body">
